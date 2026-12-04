@@ -1,6 +1,6 @@
 {
   "name": "TrampleTek Blue Firmware",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "home_assistant_domain": "esphome",
   "new_install_skip_erase": false,
   "builds": [
@@ -8,8 +8,8 @@
       "chipFamily": "ESP32-C3",
       "ota": {
         "path": "https://raw.githubusercontent.com/AppliedSensorCo/ASC-product-code/main/TrampleTekBlue/ttblue.ota.bin",
-        "md5": "d5f83f3faae287c03e0a5e618e439e99",
-        "summary": "Keeping up to date with latest ESPHome updates. Added 'TrampleTek firmware check' & 'TrampleTek Restart' buttons. Removed Bluetooth improv for wifi credentials, compile was getting too big :/. Minor code tweaks.",
+        "md5": "adbb040b55e98dfaa56ff1f71cc45eec",
+        "summary": "Updated to ESPHome 2026.11.2, which adds automatic WiFi roaming. New 3 second green light at power on. Shortened the Calibration switch name, so Home Assistant may show it as a new entity. Minor code tweaks.",
         "release_url": "https://github.com/AppliedSensorCo/ASC-product-code/blob/main/TrampleTekBlue/TrampleTekBlue_change_log.txt"                
       },
       "parts": [

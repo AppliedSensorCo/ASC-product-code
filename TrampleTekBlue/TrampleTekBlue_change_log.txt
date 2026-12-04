@@ -1,10 +1,19 @@
 Go to the ASC Discord channel if you have any questions about the changes - https://discord.gg/cB9P6NmYJg
 
- Ver 0.1.5 (ideas, not released)
+ Ver 0.1.6 (ideas, not released)
  - Enable a slider to adjust the "off" signal requirement
- - add a 3 second green light to show the device just turned on
  - Move to ESP-IDF from arduino compiler, need to do it sometime...
  - Added MQTT data logging to ASC server
+
+ Ver 0.1.5 (released 12/3/26)
+ - Updated to latest ESPHome Builder version 2026.11.2, which adds automatic WiFi roaming for homes with
+   more than one access point or a mesh network
+ - Added a 3 second green light to show the device just turned on
+ - Shortened the Calibration switch name (was 136 characters). ESPHome 2026.11 limits entity names to 120,
+   so manual installs from the YAML would not build. Home Assistant may show it as a new Calibration
+   entity after updating; the old one will show unavailable and can be deleted.
+ - Removed the WiFi password lines from the YAML. WiFi is set with Easy Mode or the "TTBlue Fallback
+   Hotspot", and is kept through future updates.
 
  Ver 0.1.4 (released 12/13/25)
  - Updated to lastest ESPHome Builder version 2025.11.5

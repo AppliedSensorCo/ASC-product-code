@@ -5,10 +5,23 @@ esphome:
   friendly_name: [your friendly device name]
   project:
     name: AppliedSensorCo.TrampleTek_Blue
-    version: 0.1.4
+    version: 0.1.5
 
   on_boot: # ESPHome’s internal restoring of variables to be flaky, this will help your mat keep your calibration settings after an unexpected on/off event. 
-      priority: -10
+    - priority: 600 # green light for 3 seconds at power on
+      then:
+        - light.turn_on:
+            id: status_led
+            red: 0%
+            green: 100%
+            blue: 0%
+            brightness: 50%
+            transition_length: 0s
+        - delay: 3s
+        - light.turn_off:
+            id: status_led
+            transition_length: 0s
+    - priority: -10
       then:
         - delay: 3s  # Add a delay to ensure components are fully initialized
         - lambda: |-
@@ -271,7 +284,7 @@ sensor:
 
 switch:
   - platform: template
-    name: "Calibration (place your mat, turn on calibration, put your desired load on mat, turn off calibration - auto adjusts Sensitivity for you)"
+    name: "Calibration (place mat, turn on, put desired load on mat, turn off - auto adjusts Sensitivity)"
     id: calibration_button
     optimistic: true
 
@@ -287,6 +300,19 @@ button:
   entity_category: diagnostic
   on_press:
     - component.update: update_http_request
+
+
+# 3 second green light at power on so you know the mat just started (Lolin C3 mini onboard RGB LED)
+light:
+  - platform: esp32_rmt_led_strip
+    id: status_led
+    name: "Status LED"
+    internal: true
+    pin: GPIO7
+    num_leds: 1
+    chipset: WS2812
+    channel_colors: GRB
+    restore_mode: ALWAYS_OFF
 
 interval:
   - interval: 50ms

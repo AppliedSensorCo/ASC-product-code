@@ -5,3 +5,6 @@ ASC-product-code.code-workspace
 CLAUDE.md
 CLAUDE.local.md
 .claude/
+
+#Local release instructions (reminder for Raymond and Claude Code)
+RELEASING.md
