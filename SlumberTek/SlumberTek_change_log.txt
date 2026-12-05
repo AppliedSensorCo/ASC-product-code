@@ -1,11 +1,16 @@
 Go to the ASC Discord channel if you have any questions about the changes - https://discord.gg/cB9P6NmYJg
 
-Ver 0.3.3 (remaining ideas)
+Ver 0.3.4 (ideas, not released)
  - Add occupancy requirement of 1-2 hours as a requirement for auto-calibrations
- - Full slumberTek name and mac address sent to MQTT?
- - substitution at the file front?
- - add a minimum calibration gap, like 0.05V to keep from run away calibrations
- - Clamp full_bed_limit_g so it can't go below the min (0V) signal value? Seems Unnecessary since to zero is near impossible without a complete short circuit.
+ - Send the full MAC address to MQTT so devices can be found even if the customer renames them (options: a MAC Address diagnostic sensor via wifi_info, and/or a retained check-in topic like asc/devices/<MAC> with the current name on every MQTT connect). Probably moot once the app firmware replaces the YAML.
+ - add a minimum calibration gap, like 0.05V to keep from run away calibrations (auto-calibration already has a minGap check, the manual Calibration switch does not)
+
+Ver 0.3.3 (release 12/4/26)
+ - Updated to ESPHome 2026.11.2 (0.3.2 was built on 2026.7.3), which adds automatic WiFi roaming between access points with the same WiFi name
+ - New 3 second green light at power on so you know the SlumberTek just started (same as TrampleTek 0.1.5)
+ - Removed the wifi ssid/password !secret lines from the YAML so WiFi is never built into the firmware (same as TrampleTek 0.1.5). WiFi is set with Easy Mode, ESPHome Web or the fallback hotspot, and is kept through updates.
+ - The device web page is now built into the firmware, so it also works from the fallback hotspot without internet
+ - After release: remove the wifi !remove lines from both stubs on docs.asc.com Manual Installation
 
 Ver 0.3.2 (release 8/5/26)
  - Increase signalChangeRequirement default value from 0.004V to 0.01V to reduce data sending, and exposed it as an adjustable slider ("Minimum voltage change to publish", 0.004V to 0.2V)
