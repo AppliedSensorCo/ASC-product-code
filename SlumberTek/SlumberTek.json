@@ -1,6 +1,6 @@
 {
   "name": "SlumberTek Firmware",
-  "version": "0.3.3",
+  "version": "0.3.2",
   "home_assistant_domain": "esphome",
   "new_install_skip_erase": false,
   "builds": [
@@ -8,8 +8,8 @@
       "chipFamily": "ESP32-C3",
       "ota": {
         "path": "https://raw.githubusercontent.com/AppliedSensorCo/ASC-product-code/main/SlumberTek/slumbertek.ota.bin",
-        "md5": "b2e97f47cb3e1daddf0ad43cf0e2b7c0",
-        "summary": "Updated to ESPHome 2026.11.2, which adds automatic WiFi roaming. New 3 second green light at power on. WiFi is no longer built into the firmware, and the device web page now works from the fallback hotspot.",
+        "md5": "96717cd6f051202d5a2b9531e213a2a7",
+        "summary": "Rolled back to 0.3.2 while we fix a WiFi setup problem in 0.3.3. Devices already on 0.3.3 are not changed. Adds Factory reset button, Dynamic Threshold Filter, and Minimum voltage change to publish.",
         "release_url": "https://github.com/AppliedSensorCo/ASC-product-code/blob/main/SlumberTek/SlumberTek_change_log.txt"
       },
       "parts": [

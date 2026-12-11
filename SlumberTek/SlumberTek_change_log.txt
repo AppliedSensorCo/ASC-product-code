@@ -5,6 +5,11 @@ Ver 0.3.4 (ideas, not released)
  - Send the full MAC address to MQTT so devices can be found even if the customer renames them (options: a MAC Address diagnostic sensor via wifi_info, and/or a retained check-in topic like asc/devices/<MAC> with the current name on every MQTT connect). Probably moot once the app firmware replaces the YAML.
  - add a minimum calibration gap, like 0.05V to keep from run away calibrations (auto-calibration already has a minGap check, the manual Calibration switch does not)
 
+Rollback to 0.3.2 (12/11/26)
+ - Easy Mode and the update manifest point back to 0.3.2 (ESPHome 2026.7.3). Devices already on 0.3.3 stay on 0.3.3 (updates never downgrade).
+ - Why: on 0.3.3 the Easy Mode WiFi step (Improv) times out and saves nothing. Also wifi reboot_timeout 10s now really reboots every 10s when a saved network can't connect, so the fallback hotspot (ap_timeout 90s) never comes back. A blank network name saved from the hotspot page causes this loop.
+ - Fix planned for 0.3.4: reboot_timeout 15min, ap_timeout 30s, and test Improv without web_server (TrampleTek 0.1.5 on 2026.11.2 has no web_server and Improv works).
+
 Ver 0.3.3 (release 12/4/26)
  - Updated to ESPHome 2026.11.2 (0.3.2 was built on 2026.7.3), which adds automatic WiFi roaming between access points with the same WiFi name
  - New 3 second green light at power on so you know the SlumberTek just started (same as TrampleTek 0.1.5)
