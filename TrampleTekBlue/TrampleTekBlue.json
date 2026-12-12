@@ -1,6 +1,6 @@
 {
   "name": "TrampleTek Blue Firmware",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "home_assistant_domain": "esphome",
   "new_install_skip_erase": false,
   "builds": [
@@ -8,9 +8,9 @@
       "chipFamily": "ESP32-C3",
       "ota": {
         "path": "https://raw.githubusercontent.com/AppliedSensorCo/ASC-product-code/main/TrampleTekBlue/ttblue.ota.bin",
-        "md5": "adbb040b55e98dfaa56ff1f71cc45eec",
-        "summary": "Updated to ESPHome 2026.11.2, which adds automatic WiFi roaming. New 3 second green light at power on. Shortened the Calibration switch name, so Home Assistant may show it as a new entity. Minor code tweaks.",
-        "release_url": "https://github.com/AppliedSensorCo/ASC-product-code/blob/main/TrampleTekBlue/TrampleTekBlue_change_log.txt"                
+        "md5": "6c39a821b177d3d366ea6249e1b99c4d",
+        "summary": "Hotfix: a wrong or blank saved WiFi made the mat reboot over and over before the fallback hotspot could start. Now the hotspot comes up in about 30s. Built on ESPHome 2026.11.3 (security fixes).",
+        "release_url": "https://github.com/AppliedSensorCo/ASC-product-code/blob/main/TrampleTekBlue/TrampleTekBlue_change_log.txt"
       },
       "parts": [
         {

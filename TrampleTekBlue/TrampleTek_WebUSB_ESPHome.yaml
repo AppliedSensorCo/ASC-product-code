@@ -8,7 +8,7 @@ esphome:
   name_add_mac_suffix: true
   project:
     name: AppliedSensorCo.TrampleTek_Blue
-    version: 0.1.5
+    version: 0.1.6
 
   on_boot:
     - priority: 600 # green light for 3 seconds at power on
@@ -45,7 +45,7 @@ esp32:
 logger:
 
 api:
-  reboot_timeout: 180s
+  reboot_timeout: 5min # was 180s. Reboots if Home Assistant hasn't connected for this long; 180s could interrupt setup and the fallback hotspot
 
 ota:
   - platform: esphome
@@ -64,9 +64,10 @@ http_request:
 
 wifi:
   output_power: 8.5dB #!!!!!!!! MAKE SURE TO HAVE THIS LINE!!!!! It's known issue with Wemos Lolin c3 mini's that are in the mat
-  reboot_timeout: 60s
+  reboot_timeout: 5min # was 60s. On ESPHome 2026.11 a short reboot_timeout reboots before the fallback hotspot opens, so a bad saved network locks people out
   ap:
     ssid: "TTBlue Fallback Hotspot"
+    ap_timeout: 30s # open the fallback hotspot after 30s of failed connects (default 90s). Must stay well under reboot_timeout
 
 dashboard_import:
   package_import_url: github://AppliedSensorCo/ASC-product-code/TrampleTekBlue/TrampleTek_WebUSB_ESPHome.yaml@main

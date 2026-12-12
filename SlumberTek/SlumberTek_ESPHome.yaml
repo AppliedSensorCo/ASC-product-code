@@ -8,7 +8,7 @@ esphome:
   name_add_mac_suffix: true
   project:
     name: AppliedSensorCo.SlumberTek
-    version: 0.3.3
+    version: 0.3.4
   on_boot:
     - priority: 600 # green light for 3 seconds at power on
       then:
@@ -56,9 +56,10 @@ http_request:
 
 wifi:
   output_power: 8.5dB #!!!!!!!! MAKE SURE TO HAVE THIS LINE!!!!! It's known issue with Wemos Lolin c3 mini's
-  reboot_timeout: 10s
+  reboot_timeout: 5min # was 10s. On ESPHome 2026.11 a short reboot_timeout reboots before the fallback hotspot opens, so a bad saved network locks people out
   ap:
     ssid: SlumberTek Fallback Hotspot
+    ap_timeout: 30s # open the fallback hotspot after 30s of failed connects (default 90s). Must stay well under reboot_timeout
 
 dashboard_import:
   package_import_url: 
@@ -70,7 +71,7 @@ improv_serial:
 # esp32_improv:
 #   authorizer: none # removed in 0.2.2 because it was bloating the size of the install file
 
-web_server: # was Commented out, but returned as ESPhome has improved stability and the random device crashes from this have reduced.
+# web_server: # removed in 0.3.4 because WiFi setup over USB (Improv) times out with web_server on ESPHome 2026.11. Add back once ESPHome fixes it (TrampleTek has no web_server and Improv works)
 
 captive_portal:
 

@@ -1,9 +1,23 @@
 Go to the ASC Discord channel if you have any questions about the changes - https://discord.gg/cB9P6NmYJg
 
- Ver 0.1.6 (ideas, not released)
+ Ver 0.1.7 (ideas, not released)
  - Enable a slider to adjust the "off" signal requirement
  - Move to ESP-IDF from arduino compiler, need to do it sometime...
  - Added MQTT data logging to ASC server
+ - Ignore a blank WiFi network name saved from the hotspot page (a blank name makes the mat try to join any nearby
+   network, including an open one)
+ - Pause the 5 min WiFi restart while someone is connected to the fallback hotspot
+
+ Ver 0.1.6 (released 12/11/26)
+ - Hotfix. wifi reboot_timeout 60s -> 5min and new ap_timeout 30s. On 0.1.5 a wrong or blank saved network rebooted
+   every 60s, before the fallback hotspot (90s) could start. Now the hotspot comes up in about 30s, and the mat
+   restarts every 5 min until it connects.
+ - api reboot_timeout 180s -> 5min, so a mat that isn't added to Home Assistant yet (or whose HA is down) doesn't
+   reboot every 3 minutes during setup or while the hotspot is open
+ - Built on ESPHome 2026.11.3 (security fixes)
+ - Tested: OTA 0.1.5 -> 0.1.6 keeps WiFi, Easy Mode WiFi works, blank network name -> hotspot at ~30s and restart
+   at 5 min. The 5 min restart still happens with a phone on the hotspot, so if the hotspot disappears, wait 30s
+   and reconnect.
 
  Ver 0.1.5 (released 12/3/26)
  - Updated to latest ESPHome Builder version 2026.11.2, which adds automatic WiFi roaming for homes with

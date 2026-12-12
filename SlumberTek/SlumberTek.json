@@ -1,6 +1,6 @@
 {
   "name": "SlumberTek Firmware",
-  "version": "0.3.2",
+  "version": "0.3.4",
   "home_assistant_domain": "esphome",
   "new_install_skip_erase": false,
   "builds": [
@@ -8,8 +8,8 @@
       "chipFamily": "ESP32-C3",
       "ota": {
         "path": "https://raw.githubusercontent.com/AppliedSensorCo/ASC-product-code/main/SlumberTek/slumbertek.ota.bin",
-        "md5": "96717cd6f051202d5a2b9531e213a2a7",
-        "summary": "Rolled back to 0.3.2 while we fix a WiFi setup problem in 0.3.3. Devices already on 0.3.3 are not changed. Adds Factory reset button, Dynamic Threshold Filter, and Minimum voltage change to publish.",
+        "md5": "371c5cf5353a0564ecdcaaa6c477f81e",
+        "summary": "Hotfix: WiFi setup over USB was failing, possibly because the device web page conflicts with the latest ESPHome. The web page is removed for now. This also exposed a boot loop that kept the fallback hotspot from starting, which is now fixed too.",
         "release_url": "https://github.com/AppliedSensorCo/ASC-product-code/blob/main/SlumberTek/SlumberTek_change_log.txt"
       },
       "parts": [

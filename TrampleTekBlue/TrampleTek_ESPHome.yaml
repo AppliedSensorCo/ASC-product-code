@@ -5,7 +5,7 @@ esphome:
   friendly_name: [your friendly device name]
   project:
     name: AppliedSensorCo.TrampleTek_Blue
-    version: 0.1.5
+    version: 0.1.6
 
   on_boot: # ESPHome’s internal restoring of variables to be flaky, this will help your mat keep your calibration settings after an unexpected on/off event. 
     - priority: 600 # green light for 3 seconds at power on
@@ -43,11 +43,11 @@ esp32:
 #### Step 3. logger - nothing to change here
 logger:
 
-#### Step 4. api - need to make sure your encryption number is here! I like to have the 180s reboot_timeout just in case something goes wrong and the devices needs to restart, default is 15mins which is just too long!
+#### Step 4. api - need to make sure your encryption number is here! I like to have a 5min reboot_timeout just in case something goes wrong and the devices needs to restart, default is 15mins which is just too long!
 api:
   encryption:
     key: "[!!! You will need to make sure you keep your encrpyton key from your file]"
-  reboot_timeout: 180s
+  reboot_timeout: 5min # was 180s
 
 #### Step 5. ota - the password isn't necessary, but does add security. You can keep or remove it. Adding the http_request will enable you to see and get new version updates
 ota:
@@ -71,11 +71,12 @@ http_request:
 #### Step 8. wifi - Added the lines about out_power and reboot_time. I usually erase the password backup hotspot because if you need it you'll probaly not remember it!
 wifi:
   output_power: 8.5dB #!!!!!!!! MAKE SURE TO HAVE THIS LINE!!!!! It's known issue with Wemos Lolin c3 mini's that are in the mat
-  reboot_timeout: 60s
+  reboot_timeout: 5min # was 60s. On ESPHome 2026.11 a short reboot_timeout reboots before the fallback hotspot opens, so a bad saved network locks people out
   ssid: !secret wifi_ssid # These are not part of the tt-sleep.factory.bin or tt-sleep.ota.bin, these are only added when you "take control" of the device
   password: !secret wifi_password # These are not part of the tt-sleep.factory.bin or tt-sleep.ota.bin, these are only added when you "take control" of the device
   ap:
     ssid: "TTBlue Fallback Hotspot"
+    ap_timeout: 30s # open the fallback hotspot after 30s of failed connects (default 90s). Must stay well under reboot_timeout
 
 
 #### Step 9. Enables wifi credentials over USB, if you need it
